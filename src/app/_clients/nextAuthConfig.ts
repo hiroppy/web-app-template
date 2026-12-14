@@ -2,6 +2,7 @@
 // [auth][error] JWTSessionError: Read more at https://errors.authjs.dev#jwtsessionerror
 // [auth][cause]: Error: PrismaClient is not configured to run in Edge Runtime (Vercel Edge Functions, Vercel Edge Middleware, Next.js (Pages Router) Edge API Routes, Next.js (App Router) Edge Route Handlers or Next.js Middleware). In order to run Prisma Client on edge runtime, either:
 
+import { MockGoogle } from "@mockatoo/connect-authjs";
 import type { NextAuthConfig } from "next-auth";
 import GoogleProvider from "next-auth/providers/google";
 
@@ -25,20 +26,25 @@ export const config = {
     signIn: "/signin",
   },
   providers: [
-    GoogleProvider({
-      clientId: process.env.GOOGLE_CLIENT_ID,
-      clientSecret: process.env.GOOGLE_CLIENT_SECRET,
-      profile(profile) {
-        return {
-          id: profile.sub,
-          name: profile.name,
-          email: profile.email,
-          image: profile.picture,
-          // https://authjs.dev/guides/role-based-access-control#persisting-the-role
-          role: profile.role ?? "USER",
-        };
-      },
-    }),
+    process.env.NEXTAUTH_TEST_MODE !== "true" &&
+    (process.env.NODE_ENV === "production" ||
+      (process.env.GOOGLE_CLIENT_ID &&
+        process.env.GOOGLE_CLIENT_ID !== "dummy"))
+      ? GoogleProvider({
+          clientId: process.env.GOOGLE_CLIENT_ID,
+          clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+          profile(profile) {
+            return {
+              id: profile.sub,
+              name: profile.name,
+              email: profile.email,
+              image: profile.picture,
+              // https://authjs.dev/guides/role-based-access-control#persisting-the-role
+              role: profile.role ?? "USER",
+            };
+          },
+        })
+      : (MockGoogle() as unknown as NextAuthConfig["providers"][number]),
   ],
   callbacks: {
     redirect: ({ baseUrl }) => {
