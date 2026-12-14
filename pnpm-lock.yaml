@@ -14,6 +14,9 @@ importers:
       '@hookform/resolvers':
         specifier: 5.2.2
         version: 5.2.2(react-hook-form@7.71.2(react@19.2.5))
+      '@mockatoo/connect-authjs':
+        specifier: ^0.4.1
+        version: 0.4.1(@auth/core@0.41.1)
       '@next/env':
         specifier: 16.1.6
         version: 16.1.6
@@ -723,6 +726,14 @@ packages:
 
   '@js-sdsl/ordered-map@4.4.2':
     resolution: {integrity: sha512-iUKgm52T8HOE/makSxjqoWhe95ZJA1/G1sYsGev2JDKUSS14KAgg1LHb+Ba+IPow0xflbnSkOsZcO08C7w1gYw==}
+
+  '@mockatoo/connect-authjs@0.4.1':
+    resolution: {integrity: sha512-QUsKNva/AdyT8XU/MOlhcs4o9RRN4SFGbBzvvfiOrv+0Dftg5Zwyge4Dr6K4HqJ4zF2Zqwd5wppZaxymBzeXPA==}
+    peerDependencies:
+      '@auth/core': '>=0.32.0'
+    peerDependenciesMeta:
+      '@auth/core':
+        optional: true
 
   '@napi-rs/wasm-runtime@1.1.1':
     resolution: {integrity: sha512-p64ah1M1ld8xjWv3qbvFwHiFVWrq1yFvV4f7w+mzaqiR4IlSgkqhcRdHwsGgomwzBH51sRY4NEowLxnaBjcW/A==}
@@ -3412,6 +3423,10 @@ snapshots:
       '@jridgewell/sourcemap-codec': 1.5.5
 
   '@js-sdsl/ordered-map@4.4.2': {}
+
+  '@mockatoo/connect-authjs@0.4.1(@auth/core@0.41.1)':
+    optionalDependencies:
+      '@auth/core': 0.41.1
 
   '@napi-rs/wasm-runtime@1.1.1':
     dependencies:

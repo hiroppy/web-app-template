@@ -111,12 +111,19 @@ jobs:
       - run: pnpm test
   # start: e2e #
   e2e-test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    env:
+      MOCKATOO_TEST_EMAIL: ${{ secrets.MOCKATOO_TEST_EMAIL }}
+      MOCKATOO_TEST_PASSWORD: ${{ secrets.MOCKATOO_TEST_PASSWORD }}
+      NEXTAUTH_TEST_MODE: "true"
     steps:
       - uses: actions/checkout@v6
       - uses: ./.github/actions/setup-node
       - uses: ./.github/actions/setup-db
       - run: pnpm exec playwright install chromium
       - run: pnpm build
+      - name: Report skipped hosted sign-in test
+        if: ${{ env.MOCKATOO_TEST_EMAIL == '' || env.MOCKATOO_TEST_PASSWORD == '' }}
+        run: echo "::notice::MOCKATOO_TEST_EMAIL and MOCKATOO_TEST_PASSWORD are not set; the hosted Google sign-in test will be skipped."
       - run: pnpm test:e2e
   # end: e2e #

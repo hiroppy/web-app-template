@@ -25,6 +25,7 @@
   "dependencies": {
     "@auth/prisma-adapter": "2.11.1",
     "@hookform/resolvers": "5.2.2",
+    "@mockatoo/connect-authjs": "^0.4.1",
     "@next/env": "16.1.6",
     "@opentelemetry/exporter-metrics-otlp-grpc": "0.214.0",
     "@opentelemetry/exporter-trace-otlp-grpc": "0.214.0",
